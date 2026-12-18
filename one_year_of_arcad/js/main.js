@@ -161,12 +161,26 @@
     updatePath(true);
   }
 
-  let lastY = -1;
-  function updatePath(force) {
-    if (!samples.length) return;
+  // small chevrons that stream along the drawn path towards the traveller
+  const flowG = $(".flow");
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const CHEVRONS = 6, GAP = 54, TRAIL = CHEVRONS * GAP;
+  const chevrons = Array.from({ length: CHEVRONS }, () => {
+    const c = document.createElementNS(SVGNS, "path");
+    c.setAttribute("d", "M -4 -5 L 3 0 L -4 5");
+    c.setAttribute("class", "chevron");
+    flowG.append(c);
+    return c;
+  });
+
+  let targetLen = 0, curLen = 0, lastY = -1, lastT = performance.now();
+  const angleAt = l => {
+    const a = line.getPointAtLength(Math.max(0, l - 2)), b = line.getPointAtLength(Math.min(pathLen, l + 2));
+    return Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+  };
+
+  function measureTarget() {
     const y = scrollY;
-    if (!force && y === lastY) return;
-    lastY = y;
     const jTop = journey.getBoundingClientRect().top + y;
     const target = reduceMotion ? Infinity : y - jTop + innerHeight * 0.58;
     let len = pathLen;
@@ -178,15 +192,37 @@
         break;
       }
     }
+    targetLen = len;
+  }
+
+  function updatePath(force) {
+    if (!samples.length) return;
+    const now = performance.now(), dt = Math.min(64, now - lastT); lastT = now;
+    const y = scrollY;
+    if (force || y !== lastY) {
+      lastY = y; measureTarget();
+      const max = document.documentElement.scrollHeight - innerHeight;
+      $(".hud-progress span").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    }
+    if (force || reduceMotion) curLen = targetLen;
+    else curLen += (targetLen - curLen) * (1 - Math.pow(0.0015, dt / 1000)); // smooth glide
+
+    const len = Math.max(0, curLen);
     line.style.strokeDashoffset = pathLen - len;
-    const pt = line.getPointAtLength(Math.max(0, len));
-    traveler.setAttribute("cx", pt.x);
-    traveler.setAttribute("cy", pt.y);
+    const pt = line.getPointAtLength(len);
+    traveler.setAttribute("transform", `translate(${pt.x} ${pt.y}) rotate(${angleAt(len)})`);
     traveler.style.opacity = len <= 1 ? 0 : 1;
 
-    // top progress bar
-    const max = document.documentElement.scrollHeight - innerHeight;
-    $(".hud-progress span").style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    // stream of arrows flowing along the travelled path
+    const t = reduceMotion ? 0 : now / 1000;
+    chevrons.forEach((c, k) => {
+      const off = (t * 70 + k * GAP) % TRAIL;          // 0 → TRAIL
+      const l = len - TRAIL + off;
+      if (l <= 4 || len - l < 22) { c.style.opacity = 0; return; }
+      const p = line.getPointAtLength(l);
+      c.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angleAt(l)})`);
+      c.style.opacity = (off / TRAIL) * 0.9;
+    });
   }
 
   let layoutTimer;
@@ -199,7 +235,7 @@
     }, 120);
   }
   addEventListener("resize", scheduleLayout);
-  const loop = () => { updatePath(false); requestAnimationFrame(loop); };
+  const loop = () => { if (!document.hidden) updatePath(false); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 
   /* ---------- 8. Fireflies ---------- */
@@ -268,6 +304,7 @@
         { clipPath: (fromLeft ? "inset(0% 100% 0% 0% " : "inset(0% 0% 0% 100% ") + round + ")" },
         { clipPath: "inset(0% 0% 0% 0% " + round + ")", duration: 1.3, ease: "expo.inOut" })
       .from(img, { scale: 1.35, duration: 1.8, ease: "expo.out" }, "<0.25")
+      .fromTo(frame.closest(".media"), { "--ring": 0 }, { "--ring": 0.85, duration: 1.2, ease: "power2.out" }, "<0.3")
       .from($$(".kicker", sec).slice(0, 1), { x: fromLeft ? 40 : -40, opacity: 0, duration: .7, ease: "power3.out" }, "<0.1")
       .from($$(".title .c", sec), {
           yPercent: 120, rotate: () => gsap.utils.random(-14, 14), opacity: 0,

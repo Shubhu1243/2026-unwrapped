@@ -6,6 +6,7 @@
 @property --shift { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --amb1  { syntax: "<color>";  inherits: true; initial-value: #2c4a35; }
 @property --amb2  { syntax: "<color>";  inherits: true; initial-value: #5a3b1f; }
+@property --ang   { syntax: "<angle>";  inherits: false; initial-value: 0deg; }
 
 :root {
   --bg: #0b1411;
@@ -103,9 +104,17 @@ a { color: inherit; }
 /* ---------- Journey + path ---------- */
 .journey { position: relative; }
 .path-svg { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; overflow: visible; }
-.path-ghost { fill: none; stroke: rgba(233,239,230,.08); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
-.path-line { fill: none; stroke-width: 3.5; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(255,179,92,.45)); }
-.traveler { fill: #fff6df; }
+.path-ghost { fill: none; stroke: rgba(233,239,230,.13); stroke-width: 2; stroke-dasharray: 2 12; stroke-linecap: round;
+  animation: ghostflow 2.4s linear infinite; }
+@keyframes ghostflow { to { stroke-dashoffset: -28; } }
+.path-line { fill: none; stroke-width: 4; stroke-linecap: round; filter: drop-shadow(0 0 10px rgba(255,179,92,.5)); }
+.chevron { fill: none; stroke: #fff6df; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(255,246,223,.9)); }
+.traveler { transition: opacity .4s; }
+.traveler-halo { fill: rgba(255,214,140,.18); animation: halo 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+.traveler-ring { fill: rgba(11,20,17,.85); stroke: #ffd68c; stroke-width: 2; }
+.traveler-arrow { fill: #fff6df; }
+@keyframes halo { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
 
 /* ---------- Chapters ---------- */
 .chapter { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center;
@@ -127,16 +136,43 @@ a { color: inherit; }
 .destination span { border-color: var(--rose); color: #ffd9e3; }
 
 /* media */
-.media { position: relative; margin: 0; }
+.media { position: relative; margin: 0; isolation: isolate; --fr: var(--radius); }
+.media:has(.arch) { --fr: 999px 999px var(--radius) var(--radius); }
+/* soft colour glow behind each photo, tinted by the chapter palette */
+.media::before { content: ""; position: absolute; inset: 4% -4% -6%; z-index: -1; border-radius: 40%;
+  background: radial-gradient(60% 50% at 30% 30%, var(--g1), transparent 70%), radial-gradient(60% 50% at 70% 75%, var(--g3), transparent 70%);
+  filter: blur(60px); opacity: .38; transition: opacity .6s; }
+/* animated gradient ring around the cover */
+.media::after { content: ""; position: absolute; inset: -9px; z-index: 1; pointer-events: none; padding: 2px;
+  border-radius: calc(var(--radius) + 9px);
+  background: conic-gradient(from var(--ang), var(--g1), var(--g2), var(--g3), transparent 70%, var(--g1));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: ring 8s linear infinite; opacity: var(--ring, .85); }
+.media:has(.arch)::after { border-radius: 999px 999px calc(var(--radius) + 9px) calc(var(--radius) + 9px); }
+@keyframes ring { to { --ang: 360deg; } }
+.media:hover::before { opacity: .6; }
 .frame { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden;
   clip-path: inset(0 0 0 0 round var(--radius));
   background: linear-gradient(135deg, #1a2b24, #0f1a16);
   box-shadow: 0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px var(--line); }
-.frame img { width: 100%; height: 115%; object-fit: cover; transform-origin: center; will-change: transform; }
-.frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 55%, rgba(8,14,12,.55)); }
+.frame img { width: 100%; height: 115%; object-fit: cover; transform-origin: center; will-change: transform;
+  filter: saturate(1.08) contrast(1.04); transition: scale 1.2s cubic-bezier(.2,.8,.2,1), filter .8s; }
+.media:hover .frame img { scale: 1.05; filter: saturate(1.18) contrast(1.06); }
+/* cinematic finish: glossy light, soft vignette, warm bottom fade */
+.frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background:
+    linear-gradient(120deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 32%),
+    radial-gradient(130% 95% at 50% 45%, transparent 60%, rgba(5,10,8,.45) 100%),
+    linear-gradient(180deg, transparent 60%, color-mix(in srgb, var(--g1) 18%, rgba(8,14,12,.6)));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); border-radius: inherit; }
 .frame.arch { border-radius: 999px 999px var(--radius) var(--radius); clip-path: inset(0 0 0 0 round 999px 999px var(--radius) var(--radius)); }
-.frame.heart-frame { box-shadow: 0 40px 100px -30px rgba(255,111,145,.45), 0 0 0 1px rgba(255,111,145,.25); }
+.frame.heart-frame { box-shadow: 0 40px 100px -30px rgba(255,111,145,.55), 0 0 0 1px rgba(255,111,145,.3); animation: heartbeat 2.6s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 100% { box-shadow: 0 40px 100px -30px rgba(255,111,145,.45), 0 0 0 1px rgba(255,111,145,.3); }
+  15% { box-shadow: 0 40px 120px -20px rgba(255,111,145,.75), 0 0 0 1px rgba(255,111,145,.5); }
+  30% { box-shadow: 0 40px 100px -30px rgba(255,111,145,.5), 0 0 0 1px rgba(255,111,145,.3); }
+  45% { box-shadow: 0 40px 120px -20px rgba(255,111,145,.7), 0 0 0 1px rgba(255,111,145,.5); } }
+.finale .media::after { background: conic-gradient(from var(--ang), #ff6f91, #ffb3c7, #ffd56b, transparent 70%, #ff6f91); }
 
 /* placeholder when a photo is missing */
 .frame.missing img, .polaroid.missing img { visibility: hidden; }
@@ -149,7 +185,7 @@ a { color: inherit; }
     radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--g3) 22%, transparent), transparent 60%);
   border: 1.5px dashed rgba(233,239,230,.18); border-radius: inherit; }
 
-.polaroids { position: absolute; inset: 0; pointer-events: none; }
+.polaroids { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
 .polaroid { position: absolute; width: 42%; padding: 9px 9px 0; background: #f4efe4; border-radius: 6px; pointer-events: auto;
   box-shadow: 0 25px 50px -15px rgba(0,0,0,.65); transition: scale .45s cubic-bezier(.2,.8,.2,1); }
 .polaroid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
