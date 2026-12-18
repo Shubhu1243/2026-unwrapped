@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 · Unwrapped — The Year I Found My Path</title>
+  <meta name="claude:search" content="A cinematic, scroll-driven personal year-in-review website in the style of a Wrapped story. Twelve animated chapters alternate photos and colourful headings along a glowing path, covering placements, learning AI, a first job, mountain trips, an office party and a fair. Dark forest background with fireflies and a closing stats summary." />
+  <meta name="description" content="My 2026 told as a story in 12 chapters: placements, AI, a first job, mountains, friends and forever." />
+  <meta name="theme-color" content="#0b1411" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Manrope:wght@300..800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add("js");setTimeout(function(){var l=document.querySelector(".loader");if(l&&!l.classList.contains("done")){l.classList.add("done");document.body.classList.remove("is-loading");}},7000);</script>
+</head>
+<body>
+
+  <!-- ===== Intro loader ===== -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-year"><span class="loader-num">2025</span></div>
+    <div class="loader-bar"><span></span></div>
+    <p class="loader-hint">rewinding the year…</p>
+  </div>
+
+  <!-- ===== Ambient background ===== -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <canvas class="fireflies"></canvas>
+    <div class="grain"></div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <header class="hud">
+    <a href="#ch-01" class="brand">2026<span>·</span>Unwrapped</a>
+    <div class="hud-right">
+      <span class="hud-chapter"><b class="hud-num">01</b> / 12</span>
+      <span class="hud-title">The Beginning</span>
+    </div>
+    <div class="hud-progress"><span></span></div>
+  </header>
+  <nav class="dots" aria-label="Chapters"></nav>
+
+  <main class="journey">
+    <svg class="path-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"  stop-color="#ffb35c"/>
+          <stop offset="25%" stop-color="#7bd389"/>
+          <stop offset="50%" stop-color="#4fd1c5"/>
+          <stop offset="75%" stop-color="#b69cff"/>
+          <stop offset="100%" stop-color="#ff6f91"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <path class="path-ghost" d="" />
+      <path class="path-line" d="" stroke="url(#pathGrad)" />
+      <circle class="traveler" r="9" filter="url(#glow)" />
+    </svg>
+
+    <!-- 01 · COVER — image left, text right -->
+    <section class="chapter cover" id="ch-01" data-media="left" data-title="The Beginning"
+             data-g1="#ffb35c" data-g2="#ff6f61" data-g3="#7bd389" data-amb1="#2c4a35" data-amb2="#5a3b1f">
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame arch"><img src="images/01-cover.jpg" alt="Me" /></div>
+          <span class="badge-float">B.Tech → Engineer</span>
+        </figure>
+        <div class="copy">
+          <span class="kicker">A story in 12 chapters</span>
+          <h1 class="title grad mega">2026</h1>
+          <h2 class="subtitle split">The Year I Found My Path</h2>
+          <p class="lead">Hi, I'm <b data-owner></b>. From placement rejections to mountain sunrises, from my first neural network to finding my forever, this is my 2026, unwrapped.</p>
+          <a href="#ch-02" class="cta">Begin the journey <span>↓</span></a>
+        </div>
+      </div>
+      <div class="start-marker"><span>Start</span></div>
+    </section>
+
+    <!-- 02 · Rejections — text left, image right -->
+    <section class="chapter" id="ch-02" data-media="right" data-title="The Season of No"
+             data-g1="#ff6f61" data-g2="#ffb35c" data-g3="#ffd56b" data-amb1="#3d2626" data-amb2="#2b2a1d">
+      <div class="milestone"><span>January</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/02-placements.jpg" alt="Placement season" /></div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 02 · Placement Season</span>
+          <h2 class="title grad split">The Season of No</h2>
+          <p class="lead">2026 was the final year of my B.Tech, and placement season had begun. I applied everywhere I could.</p>
+          <p>IBM. InMobi. SOTI. One by one, the emails said <em>no</em>. Each rejection stung, but each one also showed me exactly what I still had to learn.</p>
+          <ul class="chips"><li>Final year B.Tech</li><li>3 big rejections</li><li>0 times I gave up</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · AI love — image left, text right -->
+    <section class="chapter" id="ch-03" data-media="left" data-title="Then Came AI"
+             data-g1="#4fd1c5" data-g2="#7b9cff" data-g3="#b69cff" data-amb1="#16344a" data-amb2="#2a2150">
+      <div class="milestone"><span>January</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/03-ai-ml.jpg" alt="Learning machine learning" /></div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 03 · The Spark</span>
+          <h2 class="title grad split">Then Came AI</h2>
+          <p class="lead">When TCS announced its drive, I found out that Machine Learning, Deep Learning and AI mattered a lot. So I dove in.</p>
+          <p>I started studying for an interview and ended up falling in love. Somewhere between gradients and neural networks I knew: <strong>this is what I want to build my career on.</strong></p>
+          <p>My first build was a <strong>Movie Recommender System</strong>, and it was only the beginning.</p>
+          <ul class="chips"><li>Machine Learning</li><li>Deep Learning</li><li>Python</li><li>Recommender Systems</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CropSense — text left, image right -->
+    <section class="chapter" id="ch-04" data-media="right" data-title="CropSense"
+             data-g1="#7bd389" data-g2="#c6f36b" data-g3="#4fd1c5" data-amb1="#1f4a2a" data-amb2="#3c4a1a">
+      <div class="milestone"><span>February</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/04-cropsense.jpg" alt="CropSense project" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/04-cropsense-2.jpg" alt="Project demo" /><span>Demo day</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 04 · The Project</span>
+          <h2 class="title grad split">Built to Grow</h2>
+          <p class="lead">I built <strong>CropSense</strong> and the <strong>Smart Crop Health &amp; Yield Assistant</strong>, AI that helps farmers understand their crops.</p>
+          <p>It became my final year project. My teachers were genuinely proud, and in the end this was <em>the project that got me placed</em>.</p>
+          <ul class="chips"><li>CropSense</li><li>Crop Health AI</li><li>Yield Prediction</li><li>Final Year Project</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Selected — image left, text right -->
+    <section class="chapter" id="ch-05" data-media="left" data-title="Two Yeses"
+             data-g1="#ffd56b" data-g2="#ff9f43" data-g3="#ff6f91" data-amb1="#4a3a14" data-amb2="#4a1f2e">
+      <div class="milestone"><span>February</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/05-selected.jpg" alt="Getting selected" /></div>
+          <span class="badge-float stamp">SELECTED</span>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 05 · The Breakthrough</span>
+          <h2 class="title grad split">Two Yeses</h2>
+          <p class="lead">No company that came to my campus was hiring for ML or AI roles. So I applied to TCS myself and cleared <strong>TCS Ninja</strong>.</p>
+          <p>Then in February, <strong>ARCAD Software</strong> came to campus, and I was selected. I had a job. I can't describe how happy I was.</p>
+          <ul class="chips"><li>TCS Ninja ✓</li><li>ARCAD Software ✓</li><li>Pure happiness</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Farewell — text left, image right -->
+    <section class="chapter" id="ch-06" data-media="right" data-title="Happy Tears"
+             data-g1="#ff9fb2" data-g2="#ffd1a1" data-g3="#b69cff" data-amb1="#432636" data-amb2="#2e2a4a">
+      <div class="milestone"><span>March</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/06-college-farewell.jpg" alt="College friends" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/06-college-farewell-2.jpg" alt="Last days in college" /><span>Last days</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 06 · Bittersweet</span>
+          <h2 class="title grad split">Happy Tears</h2>
+          <p class="lead">I was living my last few moments of college, and two feelings walked with me every day.</p>
+          <p>On one side, the joy of being placed. On the other, the ache of leaving college and the friends who had become family. In March it was time to go and join the company.</p>
+          <ul class="chips"><li>Last college days</li><li>Friends for life</li><li>New beginnings</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · ARCAD — image left, text right -->
+    <section class="chapter" id="ch-07" data-media="left" data-title="Hello, ARCAD"
+             data-g1="#4fd1c5" data-g2="#7bd389" data-g3="#ffd56b" data-amb1="#143a3a" data-amb2="#1f3a24">
+      <div class="milestone"><span>March → Now</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/07-arcad.jpg" alt="My ARCAD welcome kit on day one" /></div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 07 · The First Job</span>
+          <h2 class="title grad split">Hello, ARCAD</h2>
+          <p class="lead">I joined in March. I was an intern for four months, then became a full-time employee.</p>
+          <ol class="steps">
+            <li><b>Intern</b><span>4 months of learning</span></li>
+            <li><b>Full-time</b><span>Officially an engineer</span></li>
+            <li><b>QA Testing</b><span>3 months: my work got noticed</span></li>
+            <li><b>QA Automation</b><span>Where I build today</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Rishikesh — text left, image right -->
+    <section class="chapter" id="ch-08" data-media="right" data-title="Rishikesh"
+             data-g1="#4fd1c5" data-g2="#7bd389" data-g3="#ffb35c" data-amb1="#14403d" data-amb2="#3b4a1f">
+      <div class="milestone"><span>October</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/08-rishikesh.jpg" alt="Rishikesh" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/08-rishikesh-2.jpg" alt="The three of us in Rishikesh" /><span>The trio ✌</span></div>
+            <div class="polaroid p2"><img src="images/08-rishikesh-3.jpg" alt="Lakshman Jhula" /><span>Lakshman Jhula</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 08 · First Mountains</span>
+          <h2 class="title grad split">Where Rivers Begin</h2>
+          <p class="lead">With my own salary in my pocket, I planned my first trip with friends: <strong>Rishikesh</strong>.</p>
+          <p>For the first time I saw mountains, rivers rushing down between them, and the sun rising from between the peaks. It completely won my heart.</p>
+          <p>There were three of us: me, <span data-person="f1"></span> and <span data-person="f2"></span>. <span data-person="f3"></span> couldn't come because of a family function. We rented two scooties and spent two days riding through the hills, splashing in waterfalls and eating mountain Maggi.</p>
+          <ul class="chips"><li>Triveni Ghat</li><li>Neer Garh Waterfall</li><li>Beatles Ashram</li><li>Lakshman Jhula</li><li>Ram Jhula</li><li>Neelkanth Mahadev</li><li>Kunjapuri Temple</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · Himachal — image left, text right -->
+    <section class="chapter" id="ch-09" data-media="left" data-title="Himachal"
+             data-g1="#a3d8ff" data-g2="#b69cff" data-g3="#7bd389" data-amb1="#1d3550" data-amb2="#2d2a50">
+      <div class="milestone"><span>October</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/09-himachal.jpg" alt="Above the clouds in Dalhousie" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/09-himachal-2.jpg" alt="The Himachal crew" /><span>The Himachal crew</span></div>
+            <div class="polaroid p2"><img src="images/09-himachal-3.jpg" alt="Bhagsu Nag Waterfall" /><span>Bhagsu Nag Waterfall</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 09 · Into the Cold</span>
+          <h2 class="title grad split">Himachal Days</h2>
+          <p class="lead">Just two weeks later it was office friends and the hills: five days in <strong>Himachal</strong>, and it was cold.</p>
+          <p>It was me, <span data-person="c1"></span> (my roommate) and <span data-person="c2"></span>. <strong>Dalhousie</strong> came first, the best place I have ever seen for nature, with views I'd never seen before.</p>
+          <p>Then <strong>McLeod Ganj</strong>: a rented room, scooties again, pahadi food, little villages and the kindest people who talk to you with so much warmth. We visited the Buddhist temple, Bhagsu Nag Temple and its waterfall.</p>
+          <ul class="chips"><li>Dalhousie</li><li>McLeod Ganj</li><li>Buddhist Temple</li><li>Bhagsu Nag Temple</li><li>Bhagsu Waterfall</li><li>5 days</li></ul>
+        </div>
+      </div>
+      <div class="filmstrip" aria-label="More from Himachal">
+        <figure><img src="images/09-himachal-4.jpg" alt="Dalhousie" loading="lazy" /><figcaption>Dalhousie</figcaption></figure>
+        <figure><img src="images/09-himachal-8.jpg" alt="Looking out over the valley" loading="lazy" /><figcaption>Lost in the view</figcaption></figure>
+        <figure><img src="images/09-himachal-5.jpg" alt="McLeod Ganj market" loading="lazy" /><figcaption>McLeod Ganj</figcaption></figure>
+        <figure><img src="images/09-himachal-9.jpg" alt="McLeod Ganj town" loading="lazy" /><figcaption>Town on the hill</figcaption></figure>
+        <figure><img src="images/09-himachal-6.jpg" alt="Dharamshala cricket stadium" loading="lazy" /><figcaption>Dharamshala Stadium</figcaption></figure>
+        <figure><img src="images/09-himachal-7.jpg" alt="Tea gardens" loading="lazy" /><figcaption>Tea gardens</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 10 · Office party — text left, image right -->
+    <section class="chapter" id="ch-10" data-media="right" data-title="Dancing with the CEO"
+             data-g1="#ff6f91" data-g2="#b69cff" data-g3="#ffd56b" data-amb1="#4a1f3a" data-amb2="#2a1f4a">
+      <div class="milestone"><span>November</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/10-office-party.jpg" alt="With our CEO at the office party" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/10-office-party-2.jpg" alt="Dancing" /><span>On the dance floor</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 10 · Celebration</span>
+          <h2 class="title grad split">Dancing with the CEO</h2>
+          <p class="lead">My company is French, and one day our CEO flew in and we had an office party.</p>
+          <p>We danced with the CEO all night and captured more photos and videos than we can count. It's a night none of us will forget.</p>
+          <ul class="chips"><li>Office party</li><li>CEO from France</li><li>Non-stop dancing</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · Mela — image left, text right -->
+    <section class="chapter" id="ch-11" data-media="left" data-title="Higher Than Ever"
+             data-g1="#ffd56b" data-g2="#ff6f61" data-g3="#4fd1c5" data-amb1="#4a3214" data-amb2="#14404a">
+      <div class="milestone"><span>December</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame"><img src="images/11-mela.jpg" alt="The mela night" /></div>
+          <div class="polaroids">
+            <div class="polaroid p1"><img src="images/11-mela-2.jpg" alt="The giant swing" /><span>The tallest swing!</span></div>
+          </div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 11 · Fearless</span>
+          <h2 class="title grad split">Higher Than Ever</h2>
+          <p class="lead">Two weekends ago, six of us from the office went to the mela: me, <span data-person="c2"></span>, <span data-person="c1"></span>, <span data-person="c3"></span>, <span data-person="c4"></span> and <span data-person="c5"></span>.</p>
+          <p>That night I did something I had never done before: I rode the <strong>tallest swing</strong> at the fair. My heart was in my mouth, and it was absolutely amazing.</p>
+          <ul class="chips"><li>Office gang</li><li>Tallest swing</li><li>A first</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · Forever — text left, image right -->
+    <section class="chapter finale" id="ch-12" data-media="right" data-title="My Forever"
+             data-g1="#ff6f91" data-g2="#ffb3c7" data-g3="#ffd56b" data-amb1="#4a1f2e" data-amb2="#4a3a1f">
+      <div class="milestone"><span>Forever</span></div>
+      <div class="chapter-inner">
+        <figure class="media">
+          <div class="frame heart-frame"><img src="images/12-forever.jpg" alt="My forever" /></div>
+        </figure>
+        <div class="copy">
+          <span class="kicker">Chapter 12 · The Destination</span>
+          <h2 class="title grad split">My Forever</h2>
+          <p class="lead">And then, recently, a very important person came into my life.</p>
+          <p>I found someone special: a wonderful girlfriend, and my <strong>forever</strong>. Of everything 2026 gave me, she is the best part.</p>
+        </div>
+      </div>
+
+      <div class="wrapped">
+        <span class="kicker">2026 · Wrapped</span>
+        <div class="stats">
+          <div class="stat"><b data-count="3">0</b><span>ML projects built</span></div>
+          <div class="stat"><b data-count="2">0</b><span>offers earned</span></div>
+          <div class="stat"><b data-count="4">0</b><span>career levels in one year</span></div>
+          <div class="stat"><b data-count="2">0</b><span>mountain trips</span></div>
+          <div class="stat"><b data-count="12">0</b><span>places explored</span></div>
+          <div class="stat"><b data-count="1">0</b><span>forever ❤</span></div>
+        </div>
+        <p class="outro grad-static">Destination reached. Next stop: <b>2027</b>.</p>
+      </div>
+      <div class="destination"><span>2027 →</span></div>
+    </section>
+  </main>
+
+  <footer class="foot">Made with love · <span data-owner></span> · 2026</footer>
+
+  <!-- Libraries (modern, CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
